@@ -1,4 +1,4 @@
-(registered 2026-09-03, last updated 2026-11-03)
+(registered 2026-09-03, last updated 2026-12-01)
 
 Media type name: application
 
@@ -24,15 +24,15 @@ What the format does NOT protect against, stated explicitly:
 - a producer signing a manifest with a key the verifier cannot validate.
 Mitigating these requires mechanisms outside the media type: RFC 3161 timestamping, publication to an append-only registry before the run, or monotonic claim identifier sequences that make omissions detectable. The specification documents these mitigations in section 8.1.
 
-Parsing considerations. Implementations parse untrusted YAML. Conforming parsers MUST use a safe-loading mode that does not construct arbitrary language objects, MUST reject documents containing duplicate mapping keys, MUST reject non-finite numeric values, MUST reject strings that are not in Unicode NFC, and MUST reject C0/C1 control characters, U+007F, U+2028, U+2029 and U+FEFF. A twenty-vector negative-conformance suite covering these classes is published with the specification, and all reference implementations are required to reject every vector in it. Implementers SHOULD also apply a size limit; the public reference registry rejects documents above 64 KiB.
+Parsing considerations. Implementations parse untrusted YAML. Conforming parsers MUST use a safe-loading mode that does not construct arbitrary language objects, MUST reject documents containing duplicate mapping keys, MUST reject non-finite numeric values, MUST reject strings that are not in Unicode NFC, and MUST reject C0/C1 control characters, U+007F, U+2028, U+2029 and U+FEFF. A negative-conformance suite covering these classes is published with the specification, and all reference implementations are required to reject every vector in it. Implementers SHOULD also apply a size limit; the public reference registry rejects documents above 64 KiB.
 
 Manifests are not executable and carry no active content. They may contain identifiers such as dataset names and producer names; publishers should treat those fields as public.
 
 The format fixes SHA-256 and provides no algorithm agility in this revision. Verifiers conforming to version 0.1 MUST reject manifests declaring any other hash algorithm. Should SHA-256 be weakened, a subsequent revision of the specification will be required.
 
-Interoperability considerations: The specification defines a canonical byte serialisation so that independent implementations compute identical digests for the same manifest. Four byte-equivalent reference implementations (Python, JavaScript, Go, Rust) are maintained and are exercised in continuous integration against 21 positive conformance vectors and a 20-vector rejection suite. The vectors and the specification are public, so a third-party implementer can verify interoperability without contacting the maintainer.
+Interoperability considerations: The specification defines a canonical byte serialisation so that independent implementations compute identical digests for the same manifest. Four byte-equivalent reference implementations (Python, JavaScript, Go, Rust) are maintained and are exercised in continuous integration against 21 positive conformance vectors and a negative-conformance (rejection) suite. The vectors and the specification are public, so a third-party implementer can verify interoperability without contacting the maintainer.
 
-Known interoperability hazards, all addressed by the canonical form: mapping key ordering, Unicode normalisation, number formatting, duplicate keys, and integer values above 2^53-1 which cannot survive a round trip through some JavaScript YAML parsers. Implementations that read the format as JSON rather than YAML skip four YAML-only rejection vectors; this is documented in the conformance suite.
+Known interoperability hazards, all addressed by the canonical form: mapping key ordering, Unicode normalisation, number formatting, duplicate keys, and integer values above 2^53-1 which cannot survive a round trip through some JavaScript YAML parsers. Implementations that read the format as JSON rather than YAML skip the YAML-only rejection vectors; this is documented in the conformance suite.
 
 Published specification: 
 
@@ -42,7 +42,7 @@ DOI: 10.5281/zenodo.20177839
 Source repository: https://github.com/falsify-dev/falsify
 The specification is published under an open licence, together with its conformance vectors and four reference implementations.
 
-Applications which use this media: Tools that record and verify pre-registered evaluation criteria for machine learning systems. Current users include the falsify command line tool and library (PyPI: falsify; npm: falsify-js), a GitHub Action for continuous integration verification, adapters for MLflow, for the UK AI Security Institute's Inspect evaluation framework, and for Giskard, and a public verification registry. Consumers are typically evaluation pipelines that emit a manifest before a run, and auditors or reviewers who later verify offline that the criteria preceded the result.
+Applications which use this media: Tools that record and verify pre-registered evaluation criteria for machine learning systems. Current users include the falsify command line tool and library (PyPI: falsify; npm: falsify-js), a GitHub Action for continuous integration verification, adapters for MLflow, for the UK AI Security Institute's Inspect evaluation framework, and for Giskard, and a public verification registry. Consumers are typically evaluation pipelines that emit a manifest before a run, and auditors or reviewers who later verify offline that a disclosed copy of the criteria matches the version committed no later than a stated time.
 
 Fragment identifier considerations: N/A
 
@@ -60,7 +60,7 @@ General Comments: This registration fulfils the request recorded in section 11 (
 
 Person to contact for further information:
 
-1. Name: Cuneyt Ozturk
+1. Name: Cüneyt Öztürk
 2. Email: hello&falsify.dev
 
 Intended usage: COMMON

@@ -1,0 +1,66 @@
+(registered 2026-12-01, last updated 2026-12-01)
+
+Media type name: application
+
+Media subtype name: vnd.evdelion.utlagg+json
+
+Required parameters: N/A
+
+Optional parameters: N/A
+
+Encoding considerations: binary
+
+Same as for application/json (RFC 8259). The envelope is UTF-8 encoded JSON; the encrypted payload is base64-encoded within it.
+
+Security considerations: The media type does not contain active or executable content.
+
+Files of this type contain expense report data (amounts, dates, merchants, descriptions, receipts and personal information about the submitter), which requires privacy and integrity protection. The format provides this itself through encryption.
+
+The document is serialized as JSON, compressed with gzip, and encrypted with AES-256-GCM. The resulting ciphertext, including the GCM authentication tag, is carried base64-encoded in the "data" member of a JSON envelope. AES-GCM provides both confidentiality and integrity; implementations must reject a file whose authentication tag does not verify and must not use or display partially decrypted data.
+
+The content key is derived with HKDF-SHA256 from one or more key layers, listed in the "layers" member:
+
+- "server": a secret obtained from the issuing service, computed with HMAC-SHA256 under a server-held key identified by "keyId". The server key is never included in the file.
+
+- "password" (optional): a user-supplied password processed with PBKDF2-SHA256 (600,000 iterations) and the per-file random 128-bit "salt".
+
+When multiple layers are present, all are required to derive the key. Each file uses a random 96-bit IV ("iv"); an IV must never be reused with the same key.
+
+The envelope metadata (format, encVersion, fileId, keyId, layers, zip, salt, iv) is not encrypted and must not contain sensitive information. File names chosen by applications may also reveal information and are outside the protection of the format.
+
+Files protected only by the "server" layer can be decrypted by anyone who is able to obtain the server secret for that file; the security of such files therefore depends on the access control of the issuing service. The strength of the "password" layer depends on the quality of the password.
+
+Compression is applied before encryption. Implementations must enforce a limit on the decompressed size to protect against decompression bombs. Because the content is compressed before encryption, the length of the ciphertext may reveal some information about the content.
+
+As the envelope is JSON, the security considerations of RFC 8259 apply. Implementations must treat input as untrusted, validate it, and limit document size and nesting depth.
+
+The format does not require dereferencing external links to be interpreted, other than contacting the issuing service to obtain the "server" key layer.
+
+Interoperability considerations: Files are JSON (RFC 8259) envelopes. The top-level "format" member identifies the document: "utlagg" for a plain document or "utlagg-encrypted" for an encrypted document. The "encVersion" member identifies the version of the encryption scheme. Decrypting a file requires access to the issuing service for the "server" key layer and, if present, the user's password. Consumers should ignore unknown members to allow forward compatibility.
+
+Published specification: Specification available from the contact person on request.
+
+Applications which use this media: Used by Utlagg.se from Evdelion, a web application for creating, submitting, approving and archiving expense reports and travel expense claims. Files are exported from and imported into the application in web browsers.
+
+Fragment identifier considerations: N/A
+
+Restrictions on usage: None
+
+Additional information:
+
+1. Deprecated alias names for this type: N/A
+2. Magic number(s): Files begin with {"format":"utlagg-encrypted" (or {"format":"utlagg" for plain documents)
+3. File extension(s): utlagg
+4. Macintosh file type code: N/A
+5. Object Identifiers: N/A
+
+Person to contact for further information:
+
+1. Name: Mattias Johansson
+2. Email: support&evdelion.org
+
+Intended usage: LIMITED USE
+
+Intended for use with Evdelion's expense application and services that integrate with it.
+
+Author/Change controller: Evdelion AB (<https://evdelion.org>)

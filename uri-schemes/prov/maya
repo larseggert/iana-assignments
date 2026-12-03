@@ -1,0 +1,65 @@
+(registered 2026-12-01, last updated 2026-12-01)
+
+Scheme name: maya
+
+Status: Provisional
+
+Applications/protocols that use this scheme name:
+The maya scheme is intended for use by Maya's own applications (the
+Maya phone app, its mobile browser and the Maya desktop browser), not yet
+released with it, to address peer-to-peer websites and applications
+("drives") published over the Hypercore protocol [1] [2].
+maya://<drive key>/<path> names the same drive that
+hyper://<drive key>/<path> names [1] [3]. A later version will add
+human-readable names, maya://<name>/<path>, resolved through a Maya name
+registry; that resolution is not yet specified. Maya's sign-in,
+invitation and payment links are https URIs on exploremaya.com and never
+use this scheme.
+
+Contact: <Aaron Astley> (<admin&exploremaya.com>)
+
+Change controller: <Maya Govtech Ltd> (<admin&exploremaya.com>)
+
+References:
+[1] https://www.iana.org/assignments/uri-schemes/prov/hyper
+[2] https://github.com/hypercore-protocol/hypercore-proposals
+[3] https://github.com/hypercore-protocol/hypercore-proposals/blob/master/proposals/0002-hyper-url.md
+
+Notes (scheme description; RFC 7595 sections 4 and 7.4 and Erratum 4420):
+
+Specification. No permanent specification is published yet because the
+name form (maya://<name>) is still being designed. The registration will
+be updated with a reference when it is published.
+
+Syntax, as far as decided. maya URIs follow the generic syntax of
+RFC 3986: maya://<drive key>[/<path>][?<query>][#<fragment>], where the
+drive key is the public key of a Hypercore drive and the path is a file
+in that drive. Not yet decided: which key encodings are accepted;
+whether a version suffix ("+<version>", as in [3]) is supported; any
+meaning of the query beyond RFC 3986; the grammar of names and how a
+name is told apart from a key; and whether names may use characters
+outside ASCII.
+
+Interoperability. Only Maya's applications will resolve maya URIs.
+Other Hypercore browsers use hyper URIs, and Maya's applications will
+also accept hyper URIs for the same drives. A name inside a maya URI is
+not a DNS name and is never looked up in DNS, even when it looks like
+one (for example maya://docs.example.com).
+
+Security and privacy considerations.
+1. On Android, custom schemes are not verified: another installed app
+can declare the same scheme, and the system lets the user choose. A
+maya URI tapped outside Maya's applications may therefore be caught
+by another app. For that reason sign-in, invitation and payment
+links are https URIs on exploremaya.com (verified Android App Links),
+never maya URIs.
+2. The security origin of a page is its drive key, never its name or
+anything else shown in the address bar. Each drive is its own
+origin, so a name that is moved to a different drive gets a
+different origin and no access to the old drive's stored data.
+3. A drive's content is signed by the holder of its key, so a reader
+can check that the content came from that key. This does not say
+who holds the key; Maya's applications will show separately whether
+a name's owner has been checked.
+4. Opening a maya URI connects to peers that hold the drive; those
+peers can see the reader's network address, as with hyper URIs.

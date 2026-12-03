@@ -1,0 +1,73 @@
+(registered 2026-12-01, last updated 2026-12-01)
+
+Media type name: application
+
+Media subtype name: vnd.c3voc.schedule+json
+
+Required parameters: N/A
+
+Optional parameters: N/A
+
+Encoding considerations: binary
+
+UTF-8 encoded JSON, see RFC 8259
+
+Security considerations: The document is a JSON representation of a conference schedule with speakers, talks and URLs to external content like images, videos or PDFs which are not included in the document itself. It must not not contain executable content.
+
+Interoperability considerations: JSON
+
+Published specification: This media type registration is for the JSON representation of a conference schedule as specified by the JSON Schema at https://c3voc.de/schema/schedule2 (versioned at https://github.com/voc/schedule/blob/master/validator/json/schema2.json).
+
+It is also appropriate to use this media type with later versions of this schema.
+
+Applications which use this media: Applications which use this media type: This format is the successor of the schedule.json/schedule.xml format (application/vnd.c3voc.schedule+xml) and is currently in pre-release (schema version beta-1).
+
+Producers include
+
+* https://cccv.de/hub/hub/ (C3Hub, Python/Django), publishing
+schedule2.json alongside schedule.xml and schedule.json; first
+productive use at 40C3
+
+Clients consuming this format include
+
+* https://github.com/EventFahrplan/EventFahrplan (Android, Kotlin/Java)
+
+* https://github.com/EventFahrplan/schedule (Kotlin parser library
+used by EventFahrplan, since v3.0.0)
+
+Support is planned in further producers and clients of the previous schedule.xml/schedule.json formats, including
+
+* https://pretalx.com (conference planning system, Python/Django)
+
+* https://congress.conference.systems (iOS)
+
+Fragment identifier considerations: N/A
+
+Restrictions on usage: N/A
+
+Additional information:
+
+1. Deprecated alias names for this type: N/A
+2. Magic number(s): N/A
+3. File extension(s): .json
+4. Macintosh file type code: N/A
+5. Object Identifiers: N/A
+
+General Comments: Interoperability considerations: Schedule2 is the successor of two earlier representations of the same data model, which are NOT covered by this registration:
+
+* schedule.xml (application/vnd.c3voc.schedule+xml), publicly first produced by pentabarf (2004/05), later by frab, pretalx, etc.
+
+* schedule.json ("schedule v1"), a JSON serialization of the same nested day/room/event structure, introduced by frab in 2012 (in use for the Chaos Communication Congress at least since 2014), later produced by pretalx, the C3Hub and various converters, and described by the JSON Schema at https://c3voc.de/schedule/schema.json. It has no registered media type and is served as application/json.
+
+Schedule2 drops the nested day/room structure in favour of flat lists of events, rooms and persons referenced by GUID, so v1 parsers cannot read Schedule2 documents. Producers are expected to keep publishing schedule.xml and/or schedule.json in parallel during the transition.
+
+Consumers should ignore unknown properties and unknown enum values.
+
+Person to contact for further information:
+
+1. Name: Andreas Hubel
+2. Email: voc&c3voc.de
+
+Intended usage: COMMON
+
+Author/Change controller: C3VOC

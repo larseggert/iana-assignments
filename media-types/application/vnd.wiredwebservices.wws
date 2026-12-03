@@ -1,0 +1,51 @@
+(registered 2026-12-01, last updated 2026-12-01)
+
+Media type name: application
+
+Media subtype name: vnd.wiredwebservices.wws
+
+Required parameters: N/A
+
+Optional parameters: N/A
+
+Encoding considerations: binary
+
+The content is binary (little-endian structures, compressed and encrypted records) and needs an 8-bit clean transport or a content-transfer-encoding such as base64.
+
+Security considerations: A .wws archive is a container of website files and a database dump. It contains no executable content that is run by a reader. Readers verify the whole archive (header, footer, index and every record) before they change anything (specification section 13), and refuse any path that breaks the path rules of section 8, including ".." segments, absolute paths and control characters; extraction writes files only under a target folder.
+
+Archives may be encrypted with AES-256-GCM using a key derived with PBKDF2-HMAC-SHA256 (writers use 600,000 iterations by default; readers accept 100,000 to 2,000,000). Encryption protects the confidentiality and integrity of every record, but not the existence or size of the archive.
+
+Every record, the header and the footer carry CRC-32, and the index is protected by SHA-256, so damage is detected before anything is restored.
+
+Unencrypted archives can contain personal information (for example user tables in the database dump) and should be handled accordingly.
+
+Interoperability considerations: Format versions 1.0 and 1.1 share the same signature. The minor version and a required-features bit field tell readers what they must support, and readers refuse features they do not know. All multi-byte integers are little-endian.
+
+Published specification:
+
+https://wwsmigrate.com/wws-format/specification/
+(.wws Format Specification, revision 3, published under CC BY 4.0)
+
+Applications which use this media: WWS Migrate, a WordPress backup and migration plugin (https://wwsmigrate.com/), and its standalone extractor (wwsm-extract.php).
+
+Fragment identifier considerations: N/A
+
+Restrictions on usage: N/A
+
+Additional information:
+
+1. Deprecated alias names for this type: N/A
+2. Magic number(s): Offset 0: 89 57 57 53 0D 0A 1A 0A; footer at end of file minus 96: 89 57 57 53 45 4E 44 0A
+3. File extension(s): wws
+4. Macintosh file type code: N/A
+5. Object Identifiers: N/A
+
+Person to contact for further information:
+
+1. Name: Wired Web Services (Pty) Ltd
+2. Email: info&wwsmigrate.com
+
+Intended usage: COMMON
+
+Author/Change controller: Wired Web Services (Pty) Ltd
