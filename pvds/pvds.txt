@@ -10,7 +10,7 @@ Created
         2020-02-18
 
 Last Updated
-        2026-11-30
+        2026-12-03
 
 Available Formats
         [IMG]
@@ -46,33 +46,26 @@ Available Formats
         [IMG]
         CSV
 
-   JSON Key       Description          Type                                    Example                                          Reference
-identifier     PvD ID FQDN        String          "pvd.example.com."                                                [RFC 8801]
-               Date after which
-expires        this object is no  [RFC 3339] Date "2020-05-23T06:00:00Z"                                            [RFC 8801]
-               longer valid
-               Array of IPv6      Array of
-prefixes       prefixes valid for strings         ["2001:db8:1::/48", "2001:db8:4::/48"]                            [RFC 8801]
-               this PvD
-               DNS zones          Array of
-dnsZones       searchable and     strings         ["example.com", "sub.example.com"]                                [RFC 8801]
+   JSON Key           Description               Type                                           Example                                      Reference
+identifier     PvD ID FQDN                String           "pvd.example.com."                                                              [RFC 8801]
+expires        Date after which this      [RFC 3339] Date  "2020-05-23T06:00:00Z"                                                          [RFC 8801]
+               object is no longer valid
+prefixes       Array of IPv6 prefixes     Array of strings ["2001:db8:1::/48", "2001:db8:4::/48"]                                          [RFC 8801]
+               valid for this PvD
+dnsZones       DNS zones searchable and   Array of strings ["example.com", "sub.example.com"]                                              [RFC 8801]
                accessible
-               No Internet; set
-noInternet     to "true" when the Boolean         true                                                              [RFC 8801]
-               PvD is restricted.
-               Verifiable locally Array of        [{ "resolver": "dns.example.net", "parent": "example.com",
-splitDnsClaims served domains     Objects         "subdomains": ["sub"], "algorithm": "SHA384", "salt": "abc...123" [RFC 9704]
-                                                  }]
-               Array of proxy
-proxies        dictionaries       Array of        [ { "protocol": "connect-udp", "proxy":                           [RFC-ietf-intarea-proxy-config-13]
-               associated with    dictionaries    "https://proxy.example.org/masque{?target_host,target_port}" } ]
-               this PvD
-               Array of proxy
-               match rules, as
-proxy-match    dictionaries,      Array of        [ { "domains": [ "*.internal.example.org" ], "proxies": [         [RFC-ietf-intarea-proxy-config-13]
-               associated with    dictionaries    "default_proxy" ] } ]
-               entries in the
-               proxies array.
+               No Internet; set to "true"
+noInternet     when the PvD is            Boolean          true                                                                            [RFC 8801]
+               restricted.
+splitDnsClaims Verifiable locally served  Array of Objects [{ "resolver": "dns.example.net", "parent": "example.com", "subdomains":        [RFC 9704]
+               domains                                     ["sub"], "algorithm": "SHA384", "salt": "abc...123" }]
+               Array of proxy             Array of         [ { "protocol": "connect-udp", "proxy":
+proxies        dictionaries associated    dictionaries     "https://proxy.example.org/masque{?target_host,target_port}" } ]                [RFC 10088]
+               with this PvD
+               Array of proxy match
+proxy-match    rules, as dictionaries,    Array of         [ { "domains": [ "*.internal.example.org" ], "proxies": [ "default_proxy" ] } ] [RFC 10088]
+               associated with entries in dictionaries
+               the proxies array.
 
 PvD Option Flags
 
@@ -128,43 +121,27 @@ Expert(s)
 
 
 Reference
-        [RFC-ietf-intarea-proxy-config-13]
+        [RFC 10088]
 
 Available Formats
         [IMG]
         CSV
 
- JSON Key  Optional/Required    Description     Type                             Example                                        Reference
-                             The protocol used
-protocol   required          to communicate    String  "connect-udp"                                                [RFC-ietf-intarea-proxy-config-13]
-                             with the proxy
-                             String containing
-                             the URI template
-                             or host and port
-proxy      required          of the proxy,     String  "https://example.org:4443/masque/{?target_host,target_port}" [RFC-ietf-intarea-proxy-config-13]
-                             depending on the
-                             format defined by
-                             the protocol
-                             An array of
-                             optional keys     Array
-mandatory  optional          that client must  of      ["example_key"]                                              [RFC-ietf-intarea-proxy-config-13]
-                             understand and    Strings
-                             process to use
-                             this proxy
-                             An array of
-                             Application-Layer Array
-alpn       optional          Protocol          of      ["h3","h2"]                                                  [RFC-ietf-intarea-proxy-config-13]
-                             Negotiation       Strings
-                             protocol
-                             identifiers
-                             A string used to
-                             refer to the
-                             proxy, which can
-identifier optional          be referenced by  String  "udp-proxy"                                                  [RFC-ietf-intarea-proxy-config-13]
-                             other
-                             dictionaries,
-                             such as entries
-                             in proxy-match
+ JSON Key  Optional/Required               Description                 Type                             Example                             Reference
+protocol   required          The protocol used to communicate with   String   "connect-udp"                                                [RFC 10088]
+                             the proxy
+                             String containing the URI template or
+proxy      required          host and port of the proxy, depending   String   "https://example.org:4443/masque/{?target_host,target_port}" [RFC 10088]
+                             on the format defined by the protocol
+                             An array of optional keys that client   Array of
+mandatory  optional          must understand and process to use this Strings  ["example_key"]                                              [RFC 10088]
+                             proxy
+alpn       optional          An array of Application-Layer Protocol  Array of ["h3","h2"]                                                  [RFC 10088]
+                             Negotiation protocol identifiers        Strings
+                             A string used to refer to the proxy,
+identifier optional          which can be referenced by other        String   "udp-proxy"                                                  [RFC 10088]
+                             dictionaries, such as entries in
+                             proxy-match
 
 Proxy Protocol PvD Values
 
@@ -179,7 +156,7 @@ Expert(s)
 
 
 Reference
-        [RFC-ietf-intarea-proxy-config-13]
+        [RFC 10088]
 
 Available Formats
         [IMG]
@@ -206,20 +183,17 @@ Expert(s)
 
 
 Reference
-        [RFC-ietf-intarea-proxy-config-13]
+        [RFC 10088]
 
 Available Formats
         [IMG]
         CSV
 
-JSON Key Optional/Required               Description                     Type                   Example                         Reference
-                           An array of strings that match
-proxies  required          identifier values from the top-level    Array of Strings ["tcp-proxy", "udp-proxy"]      [RFC-ietf-intarea-proxy-config-13]
-                           proxies array
-domains  optional          An array of FQDNs and wildcard DNS      Array of Strings ["www.example.com",             [RFC-ietf-intarea-proxy-config-13]
-                           domains                                                  "*.internal.example.com"]
-subnets  optional          An array of IPv4 and IPv6 addresses and Array of Strings ["2001:db8::1", "192.0.2.0/24"] [RFC-ietf-intarea-proxy-config-13]
-                           subnets
-ports    optional          An array of TCP and UDP port ranges     Array of Strings ["80", "443", "1024-65535"]     [RFC-ietf-intarea-proxy-config-13]
+JSON Key Optional/Required                   Description                          Type                          Example                     Reference
+proxies  required          An array of strings that match identifier values Array of Strings ["tcp-proxy", "udp-proxy"]                    [RFC 10088]
+                           from the top-level proxies array
+domains  optional          An array of FQDNs and wildcard DNS domains       Array of Strings ["www.example.com", "*.internal.example.com"] [RFC 10088]
+subnets  optional          An array of IPv4 and IPv6 addresses and subnets  Array of Strings ["2001:db8::1", "192.0.2.0/24"]               [RFC 10088]
+ports    optional          An array of TCP and UDP port ranges              Array of Strings ["80", "443", "1024-65535"]                   [RFC 10088]
 
 Licensing Terms
