@@ -1,0 +1,89 @@
+(registered 2026-12-07, last updated 2026-12-07)
+
+Scheme name:       vtx
+
+Status:            Provisional
+
+Applications/protocols that use this scheme name:
+                   VTX, an encrypted remote console and application
+                   protocol. A vtx URI names a VTX server and the
+                   application to open on it.
+
+Contact:           Marcel van Birgelen <iana&vtx.foundation>
+
+Change controller: ScaiLabs B.V.
+
+References:        VTX 1 Wire Specification: core, draft d03,
+                   Sections 2, 5, 12 and 15,
+                   https://vtx.foundation/spec/v1/core/5/
+                   (whole draft:
+                   https://vtx.foundation/spec/v1/core/vtx-1-core-d03.pdf)
+
+Scheme syntax:
+
+  vtx-URI = "vtx://" host [ ":" port ] path-abempty
+            [ "?" query ] [ "#" fragment ]
+
+  with the rules of RFC 3986. Userinfo is not allowed.
+
+Scheme semantics:
+
+  A vtx URI names a VTX server (host and optional port) and an
+  application on it (path and query). The client finds the server
+  through SVCB records at _vtx.<host> (or _<port>._vtx.<host> when
+  a port is given), then SRV records, then the host's addresses on
+  the default port 22100, and connects with TLS 1.3. A host given
+  as an IP literal skips DNS discovery. The path and query are sent
+  to the server as the requested target; the fragment never leaves
+  the client.
+
+Encoding considerations:
+
+  The rules of RFC 3986 apply. The path and query are sent to the
+  server exactly as written, percent-encoding kept, starting with
+  "/" (an empty path becomes "/").
+
+Interoperability considerations:
+
+  Web browsers do not open vtx URIs themselves. Browser-based VTX
+  clients map vtx://host[:port]/app to
+  https://host[:port]/.well-known/vtx/app (WebTransport) or wss://
+  at the same path (WebSocket).
+
+Security considerations:
+
+  A vtx URI names a server and an application on it. Dereferencing
+  it means connecting to that server; the URI itself carries no
+  credentials and causes no action on the client.
+
+  - There is no unencrypted form. Clients always connect with
+    TLS 1.3 (or QUIC, which uses TLS 1.3) and authenticate the host
+  - There is no unencrypted form. Clients always connect with
+    TLS 1.3 (or QUIC, which uses TLS 1.3) and authenticate the host
+    named in the URI, never a name learned from SVCB or SRV
+    records; TLS SNI carries that host. DANE (RFC 7671) is used
+    only when the TLSA records are DNSSEC-secure.
+  - The syntax does not allow userinfo, so a vtx URI cannot carry a
+    user name or password. Sign-in happens inside the encrypted
+    session, and credentials are bound to the host in the URI:
+    passkey assertions through the WebAuthn rpId, OpenID Connect ID
+    tokens through a nonce that includes the host. A link to a
+    hostile server therefore cannot obtain credentials that work
+    for another server.
+  - The path and query select the application and are sent to the
+    server only after the connection is secured. Servers may log
+    them, so applications should not place secrets in them. The
+    fragment is never sent.
+ - While the user signs in, the client shows the authenticated
+    server identity in an area the server cannot draw into, so a
+    look-alike host name can be noticed.
+  - Following a vtx link reveals the client's network address and
+    the client properties it sends when connecting (display size,
+    locale, time zone, input devices, client software) to the named
+    server. Clients may coarsen these values; the specification's
+    security considerations (Section 15) discuss this.
+  - Content shown in a VTX session cannot make the client open vtx
+    URIs: clients open only https, http and mailto links, and only
+    through a permission the user grants in that protected area.
+  - Browser clients connect as described under interoperability
+    considerations; servers check the Origin of those connections.

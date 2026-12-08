@@ -1,0 +1,56 @@
+A. Submission Date:
+
+18 November 2026
+
+
+B.1 Submission Type: [X] New RRTYPE [ ] Modification to RRTYPE
+
+B.2 Kind of RR: [X] Data RR [ ] Meta-RR
+
+
+C. Contact Information for submitter (will be publicly posted)
+
+Name: Eric Osterweil (draft author)
+
+Email Address: eosterweil&verisign.com
+
+Other contact handles: Coauthors: Ramachandra Rao Seethiraju (rseethiraju&verisign.com); Sameer Thakar
+
+(sthakar&verisign.com); Karthik Shyamsunder (kshyamsunder&verisign.com).
+
+
+D. Motivation for the new RRTYPE application
+
+AIINDEX provides domain-scoped enumeration of AI agent publication names, giving a zone operator the ability to selectively advertise the set of agent names (where AIDISCA records are published) that are intended to be advertised. It separates discovery of names from retrieval of agents’ metadata (which is done via AIDISCA records).
+
+
+E. Description of the proposed RR type
+
+AIINDEX is a data RR containing a 16-bit AI Agent Domain Name List Length, a 16-bit Extensions Length, a variable-length sequence of DNS wire-format domain names identifying AIDISCA publication points, and optional code/length/value extensions. DNS name compression is prohibited in the name list. The recommended owner name is “_agents” beneath the service domain. The full wire format and presentation format are in draft-seethiraju-dawn-dan-01, Sections 3.1–3.3. The draft requests mnemonic AIINDEX.
+
+Technical specification: draft-seethiraju-dawn-dan-01, sections 2–3 (RR formats and presentation), 4 (client processing), and 8.1 (IANA request).
+
+
+F. Closest existing RRTYPE(s) and why unsatisfactory
+
+PTR can express name-to-name associations, while TXT can carry flexible data; neither is specified by the draft as a dedicated, length-delimited list of agent publication names with this extension structure. AIINDEX gives an explicit domain-scoped list and is designed to pair with AIDISCA.
+
+
+G. Requested mnemonic (optional):
+
+The requested mnemonic is “AIINDEX” to indicate that it indexes available AI associations.
+
+
+H. Existing IANA registries or new subregistries
+
+The draft requests creation of “AI Agent DNS Extension Codes,” shared by the AIDISCA and AIINDEX extension fields. The initial values are 1 for Agent Card, a range of unassigned values, and reserved range for private use. New assignments are specified to need to use Specification Required, per RFC8126.
+
+
+I. Changes needed to process as an unknown RRTYPE (RFC 3597)
+
+No changes are expected. The draft defines ordinary DNS Data RRs and does not specify changes to DNS servers or resolvers that would prevent RFC 3597 handling of an unknown RRTYPE.
+
+
+J. Comments
+
+None.

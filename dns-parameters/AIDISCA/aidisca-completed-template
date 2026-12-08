@@ -1,0 +1,60 @@
+A. Submission Date:
+
+18 November 2026
+
+
+B.1 Submission Type: [X] New RRTYPE [ ] Modification to RRTYPE
+
+B.2 Kind of RR: [X] Data RR [ ] Meta-RR
+
+
+C. Contact Information for submitter (will be publicly posted)
+
+Name: Eric Osterweil (draft co-author)
+
+Email Address: eosterweil&verisign.com
+
+Other contact handles: Coauthors: Ramachandra Seethiraju (rseethiraju&verisign.com), Sameer Thakar
+
+(sthakar&verisign.com); Karthik Shyamsunder (kshyamsunder&verisign.com).
+
+
+D. Motivation for the new RRTYPE application
+
+AI agents need interoperable, inter-domain discovery and connection metadata. AIDISCA combines the protocol identifier, capabilities, service endpoint, certificate association, and optional extensions in one DNS record. This draft argues this atomic representation reduces extra lookups and avoids partial or inconsistent metadata sets.
+
+
+E. Description of the proposed RR type
+
+AIDISCA is a data RR containing: a one-octet AI Agent Proto value; TLSA-compatible Cert Usage, Selector, and Matching Type fields; 16-bit lengths for capabilities, service endpoint, certificate association data, and extensions; followed by variable-length capability text, a UTF-8 URI endpoint, certificate association data, and optional code/length/value extensions. It is intended to describe one agent instance over one protocol. The full wire format and field semantics are in draft-seethiraju-dawn-dan-01, Sections 2.1–2.3. The draft requests mnemonic AIDISCA but does not provide an assigned numeric TYPE code.
+
+Technical specification: draft-seethiraju-dawn-dan-01, sections 2–3 (RR formats and presentation), 4 (client processing), and 8.1 (IANA request).
+
+
+F. Closest existing RRTYPE(s) and why unsatisfactory
+
+TLSA (TYPE 52, RFC 6698) is the closest model for certificate association and endpoint authentication, and AIDISCA reuses its certificate association semantics. TLSA does not carry the agent protocol, capabilities, service endpoint URI, or extension data together. TXT could carry flexible text, and SVCB can express service connection parameters, but the draft considers those approaches insufficiently structured or likely to result in considerable scaling complications that will require further records/lookups for the complete metadata set. These are the draft authors’ stated design comparisons; expert review may assess alternatives further.
+
+
+G. Requested mnemonic (optional):
+
+The requested mnemonic is “AI-DISC-A,” identifying that this is an AI discovery association record.
+
+
+H. Existing IANA registries or new subregistries
+
+The draft separately requests creation of “AI Agent Protocol Values” (1-octet protocol identifiers). Its initial values include 1=MCP, 2=A2A, and ranges for unassigned and a reserved range for private use. New assignments are specified to be made by Specification Required, as defined by RFC8126.
+
+The other requested registry is “AI Agent DNS Extension Codes.” Its initial values are 1=Agent Card, a range of unassigned values, and reserved range for private use. It specifies that new assignments shall be made by Specification Required. These registries support AIDISCA fields; neither is an existing registry to be reused.
+
+
+I. Changes needed to process as an unknown RRTYPE (RFC 3597)
+
+No changes are expected. The draft defines ordinary DNS Data RRs and does not specify changes to DNS servers or
+
+resolvers that would prevent RFC 3597 handling of an unknown RRTYPE. Author confirmation is recommended.
+
+
+J. Comments
+
+None.
