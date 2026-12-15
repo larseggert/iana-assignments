@@ -10,7 +10,7 @@ Created
         2008-12-19
 
 Last Updated
-        2026-12-03
+        2026-12-14
 
 Available Formats
         [IMG]
@@ -100,6 +100,11 @@ Registries Included Below
   • Flags in PATH-ATTRIB Object
   • Flags in MULTIPATH-OPPDIR-PATH TLV
   • Flags in MULTIPATH-FORWARD-CLASS TLV
+  • SA Object Flag Field
+  • Frequency Slot Selection TLV Flag Field
+  • Frequency Slot Assignment Method Values
+  • Frequency Slot Restriction TLV Action Values
+  • Spectrum Allocation TLV Flag Field
 
 PCEP Messages
 
@@ -310,8 +315,11 @@ Object-Class Value                 Name                                         
                                                          1: IPv4 address                                            [RFC 9757]
                                                          2: IPv6 address                                            [RFC 9757]
                                                          3-15: Unassigned
-      49-247       Unassigned                            0: Reserved                                                [RFC Errata 4956]
-                                                         1-15: Unassigned
+        49         SA                                    0: Reserved                                                [RFC-ietf-pce-flexible-grid-22]
+                                                         1: Spectrum Assignment                                     [RFC-ietf-pce-flexible-grid-22]
+                                                         2-15: Unassigned
+      50-247       Unassigned                            0: Reserved                                                [RFC Errata 4956]
+      49-247       Unassigned                            1-15: Unassigned
      248-255       Experimental Use                      0-15: Experimental Use                                     [RFC 8356]
 
 PCEP Message Common Header Flag Field
@@ -962,7 +970,11 @@ Error-Type              Meaning                                            Error
                                               5: BPI/PPA Address Family mismatch                                    [RFC 9757]
                                               6: PPA/BPI Peer Info mismatch                                         [RFC 9757]
                                               7-255: Unassigned
-  34-251   Unassigned                         0-255: Unassigned
+    34     Flexi-Grid RSA Error               0: Unassigned                                                         [RFC-ietf-pce-flexible-grid-22]
+                                              1: RSA computation not supported                                      [RFC-ietf-pce-flexible-grid-22]
+                                              2: Invalid Frequency Slot Restriction TLV                             [RFC-ietf-pce-flexible-grid-22]
+                                              3-255: Unassigned
+  35-251   Unassigned                         0-255: Unassigned
  252-255   Reserved for Experimental Use      0-255: Reserved for Experimental Use                                  [RFC 9756]
 
 PCEP-ERROR Object Flag Field
@@ -1259,7 +1271,10 @@ Available Formats
     75      IPV6-SR-P2MP-INSTANCE-ID TLV (TEMPORARY - registered 2024-08-27, extension registered 2026-08-06,       [draft-ietf-pce-sr-p2mp-policy-11]
             expires 2027-08-27)
     76      MULTIPATH-FORWARD-CLASS                                                                                 [RFC 10066]
- 77-65503   Unassigned
+    77      Frequency Slot Selection                                                                                [RFC-ietf-pce-flexible-grid-22]
+    78      Frequency Slot Restriction                                                                              [RFC-ietf-pce-flexible-grid-22]
+    79      Spectrum Allocation                                                                                     [RFC-ietf-pce-flexible-grid-22]
+ 80-65503   Unassigned
 65504-65535 Experimental Use                                                                                        [RFC 8356]
 
 NO-PATH-VECTOR TLV Flag Field
@@ -1280,7 +1295,7 @@ Available Formats
         [IMG]
         CSV
 
-Bit                             Description                              Reference
+Bit                             Description                                         Reference
 0-9 Unassigned
 10  Requested disjoint computation not supported                         [RFC 8800]
 11  Disjoint path not found                                              [RFC 8800]
@@ -1304,6 +1319,7 @@ Bit                             Description                              Referen
 29  Unknown Source                                                       [RFC 5440]
 30  Unknown Destination                                                  [RFC 5440]
 31  PCE currently Unavailable                                            [RFC 5440]
+32  No spectrum constraints met                                          [RFC-ietf-pce-flexible-grid-22]
 
 MONITORING Object Flag Field
 
@@ -2467,5 +2483,98 @@ Available Formats
   0   T-flag: MPLS TC type [RFC 10066]
 1-28  Unassigned
 29-31 FC: Forwarding class [RFC 10066]
+
+SA Object Flag Field
+
+Registration Procedure(s)
+
+             IETF Review
+
+
+Reference
+        [RFC-ietf-pce-flexible-grid-22]
+
+Available Formats
+        [IMG]
+        CSV
+
+Bit        Description                   Reference
+0-14 Unassigned
+ 15  Spectrum Assignment Mode [RFC-ietf-pce-flexible-grid-22]
+
+Frequency Slot Selection TLV Flag Field
+
+Registration Procedure(s)
+
+             IETF Review
+
+
+Reference
+        [RFC-ietf-pce-flexible-grid-22]
+
+Available Formats
+        [IMG]
+        CSV
+
+Bit Description            Reference
+ 0  Symmetry    [RFC-ietf-pce-flexible-grid-22]
+1-7 Unassigned
+
+Frequency Slot Assignment Method Values
+
+Registration Procedure(s)
+
+             IETF Review
+
+
+Reference
+        [RFC-ietf-pce-flexible-grid-22]
+
+Available Formats
+        [IMG]
+        CSV
+
+Value Description            Reference
+  0   Unspecified [RFC-ietf-pce-flexible-grid-22]
+  1   First-Fit   [RFC-ietf-pce-flexible-grid-22]
+  2   Random      [RFC-ietf-pce-flexible-grid-22]
+3-255 Unassigned
+
+Frequency Slot Restriction TLV Action Values
+
+Registration Procedure(s)
+
+             IETF Review
+
+
+Reference
+        [RFC-ietf-pce-flexible-grid-22]
+
+Available Formats
+        [IMG]
+        CSV
+
+Value   Description              Reference
+  0   Inclusive List  [RFC-ietf-pce-flexible-grid-22]
+  1   Inclusive Range [RFC-ietf-pce-flexible-grid-22]
+2-255 Unassigned
+
+Spectrum Allocation TLV Flag Field
+
+Registration Procedure(s)
+
+             IETF Review
+
+
+Reference
+        [RFC-ietf-pce-flexible-grid-22]
+
+Available Formats
+        [IMG]
+        CSV
+
+Bit        Description                   Reference
+0-14 Unassigned
+ 15  Spectrum Allocation Mode [RFC-ietf-pce-flexible-grid-22]
 
 Licensing Terms
