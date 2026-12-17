@@ -1,0 +1,73 @@
+(registered 2026-12-17, last updated 2026-12-17)
+
+Scheme name: terraid
+
+Status: Provisional
+
+Applications/protocols that use this scheme name:
+
+The TerraID protocol, which provides identifiers for real-world entities, including properties, businesses, autonomous agents, jurisdictions and their associated geographical locations.
+
+The scheme is used by TerraID services, SDKs, AI agents, Model Context Protocol (MCP) tools and applications built on the TerraID protocol, including TerraTecton and applications registering URI handlers on mobile platforms.
+
+Syntax:
+
+The general URI structure is:
+
+terraid://<namespace>/<path>
+Namespaces consist of ASCII letters, digits and hyphens. The currently defined namespace-specific structures are:
+
+terraid://tid/<cell>[/<entity-type>/<identifier>]
+
+terraid://name/<word>.<word>.<word>.<word>
+
+terraid://name/<word>.<word>.<label>
+The tid namespace uses a 12-character lowercase hexadecimal cell identifier, as defined in TID-001.
+
+The name namespace uses human-readable, speakable word names, as defined in TID-013.
+
+Semantics:
+
+A terraid://tid/ URI identifies a three-metre geographical cell on the Earth's surface or a specific entity registered at that cell.
+
+A terraid://name/ URI provides a human-readable alternative for identifying the corresponding location or registered entity.
+
+Both forms resolve through the TerraID resolver infrastructure, or DNS (n.terraid.org) for word names, to the corresponding Decentralized Identifier (DID) document containing the entity's public keys, controllers and service endpoints.
+
+Encoding considerations:
+
+URIs use ASCII characters. Word names are case-insensitive and represented in lowercase canonical form.
+
+Entity identifiers are restricted to ASCII letters, digits, periods, underscores, colons and hyphens. Percent-encoding is not required for identifiers conforming to this character set.
+
+Interoperability considerations:
+
+TerraID deployments predating this registration used the unregistered scheme name terra with identical syntax and semantics.
+
+TerraID implementations MAY accept terra as a legacy alias within the TerraID protocol and SHOULD emit terraid as the canonical scheme for newly generated URIs.
+
+Existing signed records and immutable ledger entries retain their original representation to preserve cryptographic integrity and backward compatibility.
+
+No other uses of the terraid scheme are known to the registrant.
+
+Security considerations:
+
+A terraid URI is an identifier, not a credential. Resolution provides publicly accessible registry information and does not, by itself, confer authentication, authorisation or delegated authority.
+
+Word names are not assigned to individuals, vehicles or devices. The TerraID registry and DNS infrastructure do not provide bulk enumeration of registered word names, as described in TID-013, Section 10.
+
+Applications handling terraid:// URIs MUST treat them as untrusted input, validate their syntax and resolve them exclusively through TerraID resolver infrastructure.
+
+Applications MUST NOT interpret possession or resolution of a TerraID URI as proof of identity, ownership or authorisation.
+
+Well-Known URI Support: None.
+
+Contact: TerraID Protocol Team, Emeka Kalu-Uma (emeka&terraid.org)
+
+Change controller: TerraID Ltd
+
+References:
+
+TID-001 – Identity and the TerraID URI
+
+TID-013 – Word Names
