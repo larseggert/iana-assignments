@@ -1,0 +1,23 @@
+(registered 2026-12-17, last updated 2026-12-17)
+
+Scheme name: aauth
+
+Status: Provisional
+
+Applications/protocols that use this scheme name: AAuth Protocol 1.0. An `aauth` URI identifies an agent instance. It is carried in the `sub` and `parent_agent` claims of AAuth agent tokens and in the `agent` member of an AAuth mission.
+
+Contact: OpenID Foundation AAuth Working Group - openid-specs-aauth&lists.openid.net
+
+Change controller: OpenID Foundation AAuth Working Group - openid-specs-aauth&lists.openid.net
+
+References: AAuth Protocol 1.0 – draft 00, https://openid.net/specs/aauth-protocol-1_0.html, Section "Agent Identifiers" (https://openid.net/specs/aauth-protocol-1_0.html#agent-identifiers) and Section "URI Scheme Registration".
+
+Scheme syntax: `aauth:local@domain`. `local` is 1 to 255 characters drawn from ASCII letters, digits, hyphen, underscore, plus and period. `domain` is the domain name of the agent provider that issued the identifier. The plus character is reserved as the sub-agent delimiter. Examples: `aauth:assistant-v2&agent.example`, `aauth:planner.7f3c+search1&vendor.example`.
+
+Scheme semantics: Identifies one agent instance issued by the agent provider at `domain`. The URI is an identifier only. It is not dereferenced and defines no retrieval or other operation. Identifiers are compared as exact, case-sensitive strings. The scheme follows the pattern of the `acct` scheme (RFC 7565).
+
+Encoding considerations: The permitted characters are all ASCII and none require percent-encoding.
+
+Interoperability considerations: None known.
+
+Security considerations: An `aauth` URI is not a credential. A party binds it to an agent only by verifying an agent token signed by the agent provider for `domain`, whose keys are discovered from `https://<domain>/.well-known/aauth-agent.json`. An unverified `aauth` URI conveys no authentication. AAuth carries the identifier in agent tokens and keeps it out of the person, resource and auth tokens it issues for resources.
