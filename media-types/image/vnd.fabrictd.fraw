@@ -1,0 +1,61 @@
+(registered 2026-12-17, last updated 2026-12-17)
+
+Media type name: image
+
+Media subtype name: vnd.fabrictd.fraw
+
+Required parameters: N/A
+
+Optional parameters: N/A
+
+Encoding considerations: binary
+
+FabriRAW files are binary: they contain NUL octets and arbitrary byte values. Base64 or another binary-safe transfer encoding is required on 7-bit/8-bit transports.
+
+Security considerations: 
+
+FabriRAW contains no active or executable content. It stores raw sensor samples, fixed-layout binary headers, an optional JPEG/RGB thumbnail and two optional UTF-8 JSON chunks (metadata and non-destructive development parameters). None of them is executed or interpreted as code.
+
+The format provides no confidentiality or authentication. Each chunk carries a CRC-32 that detects accidental corruption, not deliberate tampering. Where privacy or integrity matters, external mechanisms should be used (TLS in transit, digital signatures or encryption at rest). The META chunk may hold personally identifying information (camera serial number, capture date/time, artist and copyright names), and the thumbnail reveals the image content; applications should let users strip these before sharing.
+
+The META and DEV chunks are JSON (RFC 8259) and inherit its security considerations; parsers must reject invalid UTF-8, enforce nesting-depth and number-size limits, and treat unknown keys as data only.
+
+The DATA chunk may be zlib-compressed (RFC 1950). To prevent decompression bombs, the specification requires that the decompressed size equal exactly width x height x 2 bytes (as declared in the HEAD chunk) and that readers reject streams whose implied ratio exceeds deflate's theoretical maximum before allocating memory.
+
+The file is a sequence of length-prefixed chunks (64-bit lengths). Readers must bounds-check every length and multiplication (width x height x 2) against the actual file size and reject truncated files, duplicated or misordered chunks, and unknown critical chunks, as specified in section 7 of the specification.
+
+The format contains no links or external references needed to interpret it.
+
+Interoperability considerations: All integers and floats are little-endian; structures are packed with no padding. Readers must reject files whose major version is not 1 and must ignore unknown non-critical chunks, so newer minor versions remain readable. The ".frw" extension designates byte-identical content to ".fraw" for systems limited to 3-character extensions. An open-source reference implementation in C++20 and Python, plus byte-exact golden test files, is published with the specification.
+
+Published specification: 
+
+FabriRAW File Format Specification v1.0:
+https://github.com/FabriCTD/fabriraw/blob/v0.1.0/docs/SPEC.md
+Latest revision: https://github.com/FabriCTD/fabriraw/blob/main/docs/SPEC.md
+Project site: https://fraw.fabrictd.com
+
+Applications which use this media: Archiving and processing of digital camera raw sensor data (non-interpolated Bayer mosaic) with embedded, non-destructive development settings. Used by CTD Photo Studio (desktop raw developer), the "ctd-raw" command-line tool, and the open-source libfraw (C++20) and "fabriraw" (Python) libraries: https://github.com/FabriCTD/fabriraw
+
+Fragment identifier considerations: None defined.
+
+Restrictions on usage: None.
+
+Additional information:
+
+1. Deprecated alias names for this type: N/A
+2. Magic number(s): 46 52 41 57 0D 0A 1A 0A ("FRAW\r\n\x1A\n") at offset 0
+3. File extension(s): .fraw, .frw
+4. Macintosh file type code: N/A
+5. Object Identifiers: N/A
+
+General Comments: FabriRAW is an open (MIT-licensed) raw image container by FabriCTD. A companion burst container (".fset", magic "FSET\r\n\x1A\n") may be registered separately in the future.
+
+Person to contact for further information:
+
+1. Name: Fabrizio Piovano
+2. Email: contact&lu1hpf.com
+
+Intended usage: COMMON
+
+Author/Change controller: Fabrizio (FabriCTD) - https://fabrictd.com/
