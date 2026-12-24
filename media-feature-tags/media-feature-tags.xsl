@@ -18,7 +18,12 @@
         <td><xsl:value-of select="iana:decimal"/></td>
         <td><xsl:value-of select="iana:name"/></td>
         <td><xsl:value-of select="iana:description"/></td>
-        <td><xsl:apply-templates select="iana:xref"/></td>
+        <td>
+          <xsl:choose>
+            <xsl:when test="iana:file"><xsl:apply-templates select="iana:file"/>; <xsl:apply-templates select="iana:xref"/></xsl:when>
+            <xsl:otherwise><xsl:apply-templates select="iana:xref"/></xsl:otherwise>
+          </xsl:choose>
+         </td>
        </tr>
   </xsl:template>
 </xsl:stylesheet>
