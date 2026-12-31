@@ -1,0 +1,62 @@
+(registered 2026-12-30, last updated 2026-12-30)
+
+Scheme name: py3s
+
+Status: Provisional
+
+Applications/protocols that use this scheme name:
+PyGrassReal Spatial Browser (native desktop zero-HTML/DOM 3D/4D Gaussian Splatting viewer), PyGrassReal spatial scene viewers, and desktop OS deep-link handlers (Windows HKCU Registry, macOS Info.plist, Linux XDG .desktop).
+
+Contact:
+Name: Prachaya Buapad
+Email: admin&pygrassreal.ai
+Organization: PyGrassReal AI (https://pygrassreal.ai)
+
+Change controller:
+PyGrassReal AI (Prachaya Buapad, admin&pygrassreal.ai)
+
+References:
+- RFC 3986 (Uniform Resource Identifier (URI): Generic Syntax)
+- RFC 7595 (Guidelines and Registration Procedures for URI Schemes)
+- PyGrassReal .py3s Format Specification: https://github.com/PYGRASSREAL/pygrassreal-py3s-format/blob/main/SPECIFICATION.md
+- PyGrassReal .py4s Format Specification: https://github.com/PYGRASSREAL/pygrassreal-py4s-format/blob/main/SPECIFICATION.md
+- IANA Media Type model/vnd.pygrassreal.py3s: https://www.iana.org/assignments/media-types/model/vnd.pygrassreal.py3s
+- IANA Media Type model/vnd.pygrassreal.py4s: https://www.iana.org/assignments/media-types/model/vnd.pygrassreal.py4s
+
+Scheme syntax:
+Uses the generic hierarchical URI syntax of RFC 3986 with the following constraints (maximum length 8,192 bytes in the reference client; userinfo "@" is disallowed; fragment identifiers "#..." are ignored):
+
+1. Remote scene/resource form:
+py3s://<authority>/<scene_path>[?[dsl=]<inline_p3g_script>]
+
+- <authority> is host [ ":" port ] (DNS hostname, IPv4 address, or bracketed IPv6 literal; port 1..65535; no userinfo).
+- <scene_path> is one or more non-empty path segments identifying a spatial container resource (.py3s, .py4s, or .p3g). Leading slashes, backslashes, colons, ".", "..", control characters, and their percent-encoded equivalents are rejected.
+- Optional query accepts either a raw declarative .p3g DSL payload or "dsl=<inline_p3g_script>".
+
+2. Reserved single-label authority forms (when no port is specified):
+- py3s://home
+- py3s://settings
+- py3s://search[?q=<query>]
+- py3s://news[?topic=<topic>]
+- py3s://local/<relative_path>[?[dsl=]<inline_p3g_script>]
+
+Scheme semantics:
+The py3s scheme provides an OS-level deep-link mechanism to launch and navigate a native, zero-HTML/DOM Spatial Browser directly (rather than an HTML web browser) to view 3D/4D Gaussian Splatting spatial assets and internal application routes.
+
+- Remote authorities: If <scene_path> begins with "v1/", "assets/", or "storage/", the client resolves it directly to "<transport>://<authority>/<scene_path>". Otherwise, it maps to "<transport>://<authority>/v1/scene/<scene_path>". The client streams the referenced payload (e.g., model/vnd.pygrassreal.py3s, model/vnd.pygrassreal.py4s, or .p3g, or a JSON manifest pointing to one) into memory.
+- Transport: <transport> is "https" over TLS (TLS 1.3 recommended) for non-loopback hosts. Plain "http" is permitted only for loopback addresses (localhost, 127.0.0.1, [::1]) during local development/testing (or when explicitly enabled via developer-only opt-in configuration).
+- Reserved authorities: "home" and "settings" open built-in browser views; "search" and "news" query the configured edge origin endpoints ("/v1/search?q=..." and "/v1/news?topic=..."); "local" opens a local filesystem path relative to the client working context.
+- Inline query handling: The optional "?[dsl=]<inline_p3g_script>" parameter is applied only for "py3s://local/..." URIs. For remote scenes, untrusted inline DSL queries are intentionally ignored to prevent UI spoofing.
+
+Encoding considerations:
+Scheme name and ASCII hostnames are case-insensitive. Non-unreserved characters in path and query components use UTF-8 with RFC 3986 percent-encoding. ASCII control characters (0x00-0x1F) and DEL (0x7F) are disallowed anywhere in the URI.
+
+Interoperability considerations:
+Designed for cross-platform desktop clients (Windows, macOS, Linux) consuming little-endian binary spatial containers including model/vnd.pygrassreal.py3s, model/vnd.pygrassreal.py4s, and .p3g. Reserved route authorities ("home", "settings", "search", "news", "local") operate only without an explicit port to avoid collision with host:port endpoints; clients should avoid registering public hostnames with those single-label names. Fragment identifiers are stripped and carry no defined meaning. Additional public specification references (including the standalone .p3g specification) will be appended by the Change Controller once published.
+
+Security considerations:
+- Transport security: Remote resolution uses HTTPS over TLS (TLS 1.3 recommended). Loopback "http" is restricted to local development/testing, and plaintext HTTP to remote hosts is disabled by default.
+- Untrusted query / UI spoofing mitigation: Inline "?[dsl=]" query scripts are ignored on all remote py3s:// URIs and are honored only for trusted local URIs initiated by the user.
+- SSRF and privilege-boundary isolation: Navigation initiated from untrusted/remote scenes cannot target "py3s://local/...", "py3s://settings", or loopback/private/link-local IP ranges (RFC 1918, loopback, link-local, CGNAT, ULA). HTTP redirects from public origins to loopback or private hosts are blocked, redirects are bounded (max 3 hops), and bearer auth tokens are attached only to the configured same-origin edge host.
+- Path traversal and parser hardening: Path segments containing ".", "..", backslashes, colons, or percent-encoded control/separator characters are rejected. Userinfo ("@") is rejected. Fetched payloads are streamed into memory with strict size limits and validated (header magic, version, overflow-checked bounds, non-overlapping sections, and CRC-32 where flagged) before GPU buffer allocation; remote inputs never invoke a local compiler.
+- OS deep-link handling: Platform handlers pass the URI as a single command-line argument (e.g., "--open-uri") to the native browser executable without shell interpolation.
