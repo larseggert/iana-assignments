@@ -1,0 +1,77 @@
+(registered 2026-12-31, last updated 2026-12-31)
+
+Scheme name:
+h3os
+
+Status:
+Provisional
+
+Scheme syntax (ABNF per RFC 5234 & RFC 3986):
+spatial-uri = scheme ":/" spatial-base "/" h3-prism "/" layer "/"
+entity
+[ "?" query ] [ "#" fragment ]
+scheme = "h3os"
+spatial-base = "geo" / "phys" / "orb" / "virt"
+h3-prism = h3-hex [ "@" altitude ]
+h3-hex = 1516HEXDIG ; Uber H3 64-bit hexagonal index (resolutions
+0-15)
+altitude = [ "-" ] 1DIGIT [ "." 1DIGIT ] ( "m" / "km" / "fl" / "lvl"
+)
+layer = 1( ALPHA / DIGIT / "-" / "_" )
+entity = *( unreserved / pct-encoded / "/" / "@" / "." )Examples:
+• h3os:/geo/8a1f5368992ffff@0m/work/boulangerie-centrale.toulouse.pro.h3
+• h3os:/phys/8c1f5368992e1ff@lvl2/work/mairie-etat-civil.toulouse.gov.fr.h3
+• h3os:/virt/891f5368993ffff@0m/os/home-volume
+
+Scheme semantics:
+The "h3os" scheme identifies spatialized Unix/Linux filesystems, local
+folders, operating system resources, user identities, and replicated
+CRDT state documents using path-absolute URI semantics without DNS, replacing
+traditional centralized SQL/HTTP query backends with native H3 spatial
+indexing. By linking local directories to a local spatial router via
+extended attributes (xattr) and encapsulating spatial metadata inside
+Iroh primitives, local folders and persistent relay vaults form a hybrid
+Spatial Native Cloud.
+
+Encoding considerations:
+URIs MUST be encoded in UTF-8. Non-ASCII characters in entity, query, or
+fragment components MUST be percent-encoded per RFC 3986.
+
+Applications/protocols that use this scheme name:
+• H3OS Linux & h3netspace-router overlay daemon (Unix/POSIX xattr spatializer)
+• DeltaSpace & SpaceBrowser (cross-platform desktop, mobile, and embedded 
+clients)
+• Iroh CRDT state synchronization (iroh-docs) and MCP spatial resolvers
+
+Interoperability considerations:
+Maps spatial URIs directly to POSIX filesystems using extended
+attributes (user.h3.*) on Linux/macOS, NTFS Alternate Data Streams on Windows, 
+and CBOR sidecar metadata on mobile platforms (Android/iOS). Synchronizes
+state across nodes over QUIC (RFC 9000) via iroh-docs in a hybrid model
+combining direct peer-to-peer links with configurable stateless or persistent
+relays.
+
+Security considerations:
+• Offline Sovereign Verification: Filesystem objects carry
+self-contained Ed25519 certificate chains in xattr (user.h3.sig), 
+preventing unauthorized spoofing without requiring online certificate 
+authorities.
+• Sovereign Namespace Lock: Public authority roots (.gov., .pub.)
+are cryptographically locked against private Registrar issuance.
+• Privacy & Spatial WHOIS: Exact physical coordinates of natural
+persons MUST be masked by default in public spatial WHOIS lookups.
+
+Contact:
+Name: Point de Vue — H3NetSpace Project
+Email: sawmillwood&vivaldi.net
+
+Author/Change controller:
+Point de Vue (Deeptech Studio) — H3NetSpace Registry Operator
+
+References:
+• RFC 7595: Guidelines and Registration Procedures for URI Schemes
+• RFC 3986: Uniform Resource Identifier (URI): Generic Syntax
+• RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport
+• Uber H3 Hexagonal Hierarchical Spatial Index Specification
+• H3NetSpace Architecture & URI Specification:
+https://codeberg.org/h3netspace/spec/src/branch/main/README.md

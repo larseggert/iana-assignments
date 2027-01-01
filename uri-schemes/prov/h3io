@@ -1,0 +1,79 @@
+(registered 2026-12-31, last updated 2026-12-31)
+
+Scheme name:
+h3io
+
+Status:
+Provisional
+
+Scheme syntax (ABNF per RFC 5234 & RFC 3986):
+spatial-uri = scheme ":/" spatial-base "/" h3-prism "/" layer "/"
+entity
+[ "?" query ] [ "#" fragment ]
+scheme = "h3io"
+spatial-base = "geo" / "phys" / "orb" / "virt"
+h3-prism = h3-hex [ "@" altitude ]
+h3-hex = 1516HEXDIG ; Uber H3 64-bit hexagonal index (resolutions
+0-15)
+altitude = [ "-" ] 1DIGIT [ "." 1DIGIT ] ( "m" / "km" / "fl" / "lvl"
+)
+layer = 1( ALPHA / DIGIT / "-" / "_" )
+entity = *( unreserved / pct-encoded / "/" / "@" / "." )Examples:
+• h3io:/geo/8a1f5368992ffff@0m/iot/comptoir-commandes
+• h3io:/geo/8b1f5368992e5ff@0m/transit/bus-ligne-04
+• h3io:/orb/851f536bfffffff@550km/telemetry/sat-relay-01
+
+Scheme semantics:
+The "h3io" scheme identifies real-time data streams, sensor telemetry,
+Points of Interest (POIs), messaging/event channels, and content-addressed
+binary blobs routed across 3D Uber H3 hexagonal cells and four spatial
+topologies (geo, phys, orb, virt) using path-absolute URI semantics
+without centralized DNS authority. Spatial metadata and H3 indices are
+encapsulated inside Iroh protocols (iroh-gossip, iroh-blobs, iroh-docs), 
+connecting local xattr-bound folders and persistent relay vaults into a 
+hybrid Spatial Native Cloud.
+
+Encoding considerations:
+URIs MUST be encoded in UTF-8. Non-ASCII characters in entity, query, or
+fragment components MUST be percent-encoded per RFC 3986.
+
+Applications/protocols that use this scheme name:
+• H3NetSpace (h3netspace-router & h3netspace-core Rust 3D spatial engine)
+• DeltaSpace (decentralized spatial messaging and machine controller)
+• SpaceBrowser (spatial filesystem and real-time stream navigator)
+• Iroh transport stack (iroh-blobs and iroh-gossip over QUIC) & MQTT
+bridges
+
+Interoperability considerations:
+Operates over QUIC (RFC 9000) via the Iroh networking stack in a hybrid
+architecture supporting direct peer-to-peer links and configurable
+relays (pure in-memory stateless transit or opt-in stateful persistent 
+storage for Delay-Tolerant Networking and offline availability), with 
+asynchronous fallback over federated email (SMTP/IMAP).
+
+Security considerations:
+• Cryptographic Authenticity: Name and resource origin are verified
+offline
+and online via Ed25519 signature chains (Root -> Registrar ->
+Registrant) stored in filesystem extended attributes (xattr), without 
+centralized DNS.
+• Transport & Payload Integrity: All streams are end-to-end encrypted
+using TLS 1.3 over QUIC (forward secrecy) and verified via BLAKE3 Merkle
+hashes.
+• Privacy: Implementations MUST support a relay-only mode to prevent
+peer IP address exposure during direct P2P NAT traversal.
+
+Contact:
+Name: Point de Vue — H3NetSpace Project
+Email: sawmillwood&vivaldi.net
+
+Author/Change controller:
+Point de Vue (Deeptech Studio) — H3NetSpace Registry Operator
+
+References:
+• RFC 7595: Guidelines and Registration Procedures for URI Schemes
+• RFC 3986: Uniform Resource Identifier (URI): Generic Syntax
+• RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport
+• Uber H3 Hexagonal Hierarchical Spatial Index Specification
+• H3NetSpace Architecture & URI Specification:
+https://codeberg.org/h3netspace/spec/src/branch/main/README.md
